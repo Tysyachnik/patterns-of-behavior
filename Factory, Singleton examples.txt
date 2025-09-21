@@ -1,0 +1,50 @@
+interface Notice {
+    print(): void
+}
+
+class EmailNotification implements Notice {
+  print(): void {
+    console.log("Sending email...")
+  }
+}
+
+class SMSNotification implements Notice {
+  print(): void {
+    console.log("Sending SMS...")
+  }
+}
+
+class PushNotification implements Notice {
+  print(): void {
+    console.log("Sending push notification...")
+  }
+}
+
+class NoticeFactory {
+  static createNotice (type: "email" | "sms" | "push"): Notice {  
+    switch(type){
+      case "email": return new EmailNotification();
+      case "sms": return new SMSNotification();
+      case "push": return new PushNotification();
+      default: throw new Error("unknown notice");
+  }
+
+}
+
+--------------------------------------------------
+
+@Injectable ({
+  providedIn: 'root'
+
+})
+
+export class Config {
+  appName = 'great App';
+  version = 0.1;
+
+  getConfig() {
+    return {
+      appName : this.appName ,
+      version: this.version}
+  }
+}

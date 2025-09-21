@@ -1,0 +1,53 @@
+interface DeliveryStrategy {
+  calculate(price: number): number;
+}
+
+class CourierDelivery implements DeliveryStrategy {
+  calculate(price: number) { return price + 300; }
+}
+
+class PostDelivery implements DeliveryStrategy {
+  calculate(price: number) { return price + 100; }
+}
+
+
+class DeliveryContext {
+  constructor(private strategy: DeliveryStrategy) {}
+
+  setStrategy(strategy: DeliveryStrategy) {
+    this.strategy = strategy;
+  }
+
+  getPrice(price: number) {
+    return this.strategy.calculate(price);
+  }
+}
+
+let delivery = new DeliveryContext(new CourierDelivery())
+console.log(getPrice(200)) ===== 500
+
+
+
+
+-------------------------------------------------------
+
+
+@Injectable({ providedIn: 'root' })
+export class UserService {
+  getUser() { return 'Alex'; }
+}
+
+
+@Component({
+  selector: 'app-profile',
+  template: `{{ user }}`
+})
+export class ProfileComponent {
+  user: string;
+
+  constructor(private userService: UserService) { 
+    this.user = this.userService.getUser();
+  }
+}
+
+

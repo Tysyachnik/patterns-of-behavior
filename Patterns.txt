@@ -1,0 +1,32 @@
+Patterns - repetitive architectural solutions for basic tasks
+
+its helps to write and extends code. support it.
+
+Creational
+-about how obj create(Factory, Singleton, Builder)
+
+Structural
+-helps to build complicate systems from simple obj(Decorator, Facade)
+
+Behavioral
+-describe interaction between obj and their role.
+ 	(strategy, obsedver, DI)
+
+
+---------------------------------------------------------------
+
+Factory- for centraly creating obj, services, components.
+	(like HttpClient)
+
+Singleton- means that class will has one instance
+
+Decorator - allows to wrap obj and add them behavior without 
+	  changing original code(@Component, @Injectable, @Directive)
+
+Facade - gives simple interface to complicate system
+
+Strategy - we have diffetent ways to do smth, we want to change them 
+	  when we want it
+
+Dependency Injection - allows to inject services into component
+   		        by construcor.

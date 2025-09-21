@@ -1,0 +1,144 @@
+decorators wraped classes for adding new functionality
+
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-hello',
+  template: `<h1>Hello, {{name}}</h1>`,
+  styleUrl: ....
+})
+export class HelloComponent {
+  name = 'Angular';
+}
+
+here decor. add metadata. now we have class + HTML template + CSS
+
+
+
+import { Injectable } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthService {
+  private isLoggedIn = false;
+
+  login() { this.isLoggedIn = true; }
+  logout() { this.isLoggedIn = false; }
+  getStatus() { return this.isLoggedIn; }
+}
+
+here we have class witch can be injected everywhere in app
+
+-----------------------------------------------------------------
+Facade - like service(or API : HttpClient) witch hide complicates 
+ 	 and provides convinent interface
+
+
+@Injectable({ providedIn: 'root' })
+export class UserFacade {
+  readonly users$ = this.store.select(selectUsers);
+
+  constructor(private store: Store) {}
+
+  loadUsers() {
+    this.store.dispatch(loadUsers());
+  }
+
+  addUser(user: User) {
+    this.store.dispatch(addUser({ user }));
+  }
+}
+
+
+@Component({...})
+export class UserListComponent {
+  users$ = this.userFacade.users$;
+
+  constructor(private userFacade: UserFacade) {}
+
+  ngOnInit() {
+    this.userFacade.loadUsers();
+  }
+}
+
+
+
+
+
+!!!!task
+
+// Создай Angular-компонент CounterComponent, который:
+
+// имеет свойство count (число, по умолчанию 0);
+
+// принимает входное значение @Input() step: number (по умолчанию 1);
+
+// имеет метод increment(), который увеличивает count на step.
+
+// 👉 Подсказка:
+
+// используй @Component для объявления компонента,
+
+// @Input для шага.
+
+
+@Component ({
+  selector: 'counter',
+  template: `<p>{{ count }}</p>
+    <button (click)="increment()">+</button>`
+})
+
+export class CounterComponent {
+  @Input() step: number = 1;
+
+  count = 0;
+  
+  increment() {
+    this.count += this.step
+  }
+}
+
+
+----------------------------------
+
+
+Создай сервис-фасад TodoFacade, который работает со списком задач:
+
+// внутри хранит массив todos: string[];
+
+// имеет методы:
+
+// add(todo: string) — добавляет задачу,
+
+// getAll() — возвращает все задачи,
+
+// clear() — очищает список.
+
+// 👉 Подсказка:
+
+// фасад прячет детали работы с массивом,
+
+// компонент будет работать только через методы TodoFacade.
+
+// Пример использования в компоненте:
+
+
+
+@Injectable({provideIn: 'root'})
+
+  export class TodoFacade {
+    private todos: string[] = [];
+    
+    add(todo: string) {
+      this.todos.push(todo)
+    }
+
+    getAll(): string[] {
+      return [...this.todos]
+    }
+
+    clear() {
+      this.todos = [];
+    }
+  }
